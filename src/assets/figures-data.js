@@ -10,6 +10,7 @@ import cyber from "./images/cyber.jpg";
 import ohto from "./images/ohto.jpg";
 import temari from "./images/temari.jpg";
 import sakura from "./images/sakura.jpg";
+import dreamy from "./images/dreamy.jpg";
 
 export const figures = [
   {
@@ -58,6 +59,7 @@ export const figures = [
     title: "Star Dreamy",
     author: "Kinutani Yutaka",
     manufacturer: "Taito",
+    img: dreamy,
     releaseYear: 2026,
     id: 6,
   },

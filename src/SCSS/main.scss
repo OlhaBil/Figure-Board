@@ -9,6 +9,7 @@
 }
 body {
   background-color: #bababa;
+  // background-image: linear-gradient(#bababa, #bababa00);
   font-family: "LXGW WenKai Mono TC";
 }
 .container {
@@ -35,7 +36,7 @@ body {
   pointer-events: none;
 }
 .header {
-  padding: 20px;
+  padding: 20px 0;
   background-color: #fff;
   margin-bottom: 15px;
   position: fixed;

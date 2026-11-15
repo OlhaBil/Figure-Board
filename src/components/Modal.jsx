@@ -2,6 +2,10 @@ const Modal = ({ figure, close }) => {
   return (
     <div className="background">
       <div className="modal">
+        <div
+          className="background-image"
+          style={{ backgroundImage: `url(${figure.img})` }}
+        ></div>
         <div className="modal--img-placeholder">
           <img src={figure.img} className="modal--img"></img>
         </div>
