@@ -24,7 +24,7 @@ const App = () => {
     <>
       <Header filterToggle={handleFilter} />
       {selectedCard && <Modal figure={selectedCard} close={handleModalClose} />}
-      ;
+
       <div
         className={`container ${filterOnOff ? "with-sidebar" : "wout-sidebar"}`}
       >

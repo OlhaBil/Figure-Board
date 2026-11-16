@@ -24,7 +24,7 @@ const Sidebar = ({ selectedManufacture, setSelectedManufacture }) => {
                 <input
                   type="checkbox"
                   checked={selectedManufacture.includes(manufacturer)}
-                  onClick={() => handleMChange(manufacturer)}
+                  onChange={() => handleMChange(manufacturer)}
                   className="MOptions"
                 ></input>
                 {manufacturer}

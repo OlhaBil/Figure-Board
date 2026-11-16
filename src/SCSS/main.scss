@@ -17,7 +17,7 @@ body {
   padding: 0 5vw;
   display: grid;
   grid-template-columns: minmax(0, 1fr) 240px;
-  margin: 93px auto 0 auto;
+  margin: 95px auto 0 auto;
   gap: 15px;
   transition:
     grid-template-columns 0.4s ease,
@@ -43,6 +43,7 @@ body {
   top: 0px;
   width: 100%;
   z-index: 1;
+  box-shadow: 0 0 50px 20px #5356789b;
 }
 .header-container {
   max-width: 1400px;
