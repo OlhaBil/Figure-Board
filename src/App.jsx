@@ -1,25 +1,57 @@
 import { List } from "./components/List.jsx";
 import { Header } from "./components/List.jsx";
 import Sidebar from "./components/Sidebar.jsx";
-import { useState } from "react";
-import { figures } from "./assets/figures-data.js";
+import { useState, useEffect } from "react";
 import AddItem from "./components/AddItem.jsx";
 import Modal from "./components/Modal.jsx";
 
 const App = () => {
   const [selectedManufacture, setSelectedManufacture] = useState([]);
   const [filterOnOff, setFilterOnOff] = useState(false);
-  const [figuresList, setFiguresList] = useState(figures);
+  const [figuresList, setFiguresList] = useState([]);
   const handleFilter = () => {
-    setFilterOnOff(!filterOnOff);
+    setFilterOnOff((prev) => !prev);
   };
-  const handleAddItem = (newItem) => {
-    setFiguresList((prev) => [...prev, { ...newItem, id: Date.now() }]);
+  const handleAddItem = async (newItem) => {
+    try {
+      const response = await fetch("http://localhost:3000/api/figures", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(newItem),
+      });
+
+      if (!response.ok) {
+        throw new Error(`HTTP error: ${response.status}`);
+      }
+
+      const createdFigure = await response.json();
+
+      setFiguresList((prev) => [...prev, createdFigure]);
+    } catch (error) {
+      console.error("Failed to add figure:", error);
+    }
   };
   const [selectedCard, setSelectedCard] = useState(null);
   const handleModalClose = () => {
     setSelectedCard(null);
   };
+  async function getFigures() {
+    try {
+      const response = await fetch("http://localhost:3000/api/figures");
+      if (!response.ok) {
+        throw new Error(`HTTP error: ${response.status}`);
+      }
+      const figures = await response.json();
+      setFiguresList(figures);
+    } catch (error) {
+      console.error("failed", error);
+    }
+  }
+  useEffect(() => {
+    getFigures();
+  }, []);
   return (
     <>
       <Header filterToggle={handleFilter} />
@@ -37,6 +69,7 @@ const App = () => {
           <Sidebar
             selectedManufacture={selectedManufacture}
             setSelectedManufacture={setSelectedManufacture}
+            figures={figuresList}
           />
         </div>
       </div>

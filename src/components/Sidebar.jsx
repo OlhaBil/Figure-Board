@@ -1,6 +1,4 @@
-import { figures } from "../assets/figures-data.js";
-
-const Sidebar = ({ selectedManufacture, setSelectedManufacture }) => {
+const Sidebar = ({ selectedManufacture, setSelectedManufacture, figures }) => {
   const handleMChange = (manufacturer) => {
     setSelectedManufacture((prev) => {
       if (prev.includes(manufacturer)) {

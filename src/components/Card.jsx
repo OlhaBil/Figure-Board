@@ -6,7 +6,7 @@ const Card = ({ title, img, manufacturer, onClick }) => {
         {img ? (
           <img className="photo" src={img} alt={title} />
         ) : (
-          <img className="broken" src={imagebroken} />
+          <img className="broken" src={imagebroken} alt={title} />
         )}
       </div>
       <div className="cardText">
